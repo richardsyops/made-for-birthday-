@@ -1,0 +1,12 @@
+{
+  "name": "made-for-birthday",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check config.js && node --check script.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

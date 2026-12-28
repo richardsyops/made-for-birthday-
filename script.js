@@ -70,8 +70,6 @@ function makeConfetti() {
 }
 
 confettiButton.addEventListener("click", () => {
-  const isPressed = confettiButton.getAttribute("aria-pressed") === "true";
-  confettiButton.setAttribute("aria-pressed", String(!isPressed));
-  confettiButton.textContent = isPressed ? "Make a little noise ✳" : "Confetti is on ✳";
-  if (!isPressed) makeConfetti();
+  makeConfetti();
+  confettiButton.textContent = "Celebrate again ✳";
 });

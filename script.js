@@ -7,6 +7,7 @@ const revealButton = document.getElementById("reveal-button");
 const confettiButton = document.getElementById("confetti-button");
 const memoryList = document.getElementById("memory-list");
 const confettiLayer = document.getElementById("confetti-layer");
+const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function getText(value, fallback) {
   return typeof value === "string" && value.trim() ? value.trim() : fallback;
@@ -56,6 +57,7 @@ revealButton.addEventListener("click", () => {
 });
 
 function makeConfetti() {
+  if (prefersReducedMotion) return;
   const colors = ["#e9a7a0", "#d7a84d", "#a74d5a", "#8fb6a0", "#9ab6d4"];
   for (let i = 0; i < 36; i++) {
     const piece = document.createElement("span");
